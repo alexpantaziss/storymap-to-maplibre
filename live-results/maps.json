@@ -1,0 +1,418 @@
+{
+ "fc9301b8b40f47d9a0a8deee1277fee1": {
+  "title": "Hopkins Basemap",
+  "basemap": "light-gray",
+  "layers": {
+   "182d0573cca-layer-112": {
+    "title": "Aerial Imagery",
+    "parts": [
+     {
+      "image": [
+       "url",
+       "coordinates"
+      ],
+      "opacity": null
+     }
+    ],
+    "missing": false
+   },
+   "18212aa1422-layer-2": {
+    "title": "Heat Abating Land Cover",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/a1d1069b8a38601a.json",
+      "count": 73223
+     }
+    ],
+    "missing": false
+   },
+   "182d051b4b4-layer-109": {
+    "title": "Heat Generating Land Cover",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/a1d1069b8a38601a.json",
+      "count": 73223
+     }
+    ],
+    "missing": false
+   },
+   "18212ab9bd4-layer-3": {
+    "title": "Roads",
+    "parts": [
+     {
+      "geometry": "line",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "minzoom": 13.0,
+      "source": "data/layers/56c2b1c36997ca69.json",
+      "count": 241
+     }
+    ],
+    "missing": false
+   },
+   "182ccef8d78-layer-31": {
+    "title": "Residential Parcels",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "popup": [
+       "title",
+       "fields"
+      ],
+      "source": "data/layers/4e87ee4f72a86e1c.json",
+      "count": 404
+     }
+    ],
+    "missing": false
+   },
+   "182d0faead9-layer-117": {
+    "title": "Commercial/Industrial Parcels",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "popup": [
+       "title",
+       "fields"
+      ],
+      "source": "data/layers/4e87ee4f72a86e1c.json",
+      "count": 404
+     }
+    ],
+    "missing": false
+   },
+   "182cc3dd486-layer-7": {
+    "title": "Project Area",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "minzoom": 7.0,
+      "maxzoom": 15.0,
+      "source": "data/layers/f4a001b3aef7b6fb.json",
+      "count": 1
+     }
+    ],
+    "missing": false
+   },
+   "18de76a072b-layer-45": {
+    "title": "Land Surface Temperature",
+    "parts": [
+     {
+      "image": [
+       "url",
+       "coordinates"
+      ],
+      "opacity": null
+     }
+    ],
+    "missing": false
+   },
+   "182cce3fab2-layer-30": {
+    "title": "Renter-Occupied Households (%)",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/ac1a617b743e5a2d.json",
+      "count": 4706
+     }
+    ],
+    "missing": false
+   },
+   "182cc52877a-layer-29": {
+    "title": "Households with Disability (%)",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/0441a2efd374d890.json",
+      "count": 4706
+     }
+    ],
+    "missing": false
+   },
+   "182cc3eccd9-layer-10": {
+    "title": "Single Person Household 65+ in Age (%)",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/0441a2efd374d890.json",
+      "count": 4706
+     }
+    ],
+    "missing": false
+   },
+   "182cc3ec54c-layer-9": {
+    "title": "Households Living in Poverty (%)",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/0441a2efd374d890.json",
+      "count": 4706
+     }
+    ],
+    "missing": false
+   },
+   "182cc3d8d8b-layer-6": {
+    "title": "Non-White Households (%)",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/0441a2efd374d890.json",
+      "count": 4706
+     }
+    ],
+    "missing": false
+   },
+   "182cc3c1a81-layer-5": {
+    "title": "Project Area Alone",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "minzoom": 7.0,
+      "maxzoom": 15.0,
+      "source": "data/layers/f4a001b3aef7b6fb.json",
+      "count": 1
+     }
+    ],
+    "missing": false
+   },
+   "182d0e02584-layer-114": {
+    "title": "Heat Vulnerable Populations",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/48d6cee770ffe64f.json",
+      "count": 4706
+     }
+    ],
+    "missing": false
+   },
+   "182d0054cbb-layer-13": {
+    "title": "Hopkins",
+    "parts": [
+     {
+      "source": "data/layers/32f1aa406ee76b6f.json",
+      "geometry": "point",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "count": 1
+     }
+    ],
+    "missing": false
+   },
+   "1855f291705-layer-40": {
+    "title": "Southwest LRT Construction Area",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "source": "data/layers/4e1d1e2d29c7f254.json",
+      "count": 9
+     }
+    ],
+    "missing": false
+   },
+   "18728bc1cf1-layer-41": {
+    "title": "Mask",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "minzoom": 5.0,
+      "maxzoom": 17.0,
+      "source": "data/layers/96b60620f5057d2c.json",
+      "count": 851
+     }
+    ],
+    "missing": false
+   },
+   "182d02bd824-layer-24": {
+    "title": "Project Area Corridor",
+    "parts": [
+     {
+      "source": "data/layers/21b41dd24a64dd6c.json",
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "count": 3
+     },
+     {
+      "source": "data/layers/bc39c552eca062a2.json",
+      "geometry": "line",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "count": 2
+     },
+     {
+      "source": "data/layers/cb216345c50c3d1d.json",
+      "geometry": "point",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "count": 2
+     }
+    ],
+    "missing": false
+   },
+   "182cc494a10-layer-11": {
+    "title": "Municipal Boundary",
+    "parts": [
+     {
+      "geometry": "polygon",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "minzoom": 5.0,
+      "maxzoom": 17.0,
+      "source": "data/layers/3aaee601ac12a049.json",
+      "count": 852
+     }
+    ],
+    "missing": false
+   },
+   "18757b0e7a7-layer-42": {
+    "title": "TreeTrust",
+    "parts": [
+     {
+      "geometry": "point",
+      "style": [
+       "kind",
+       "layers",
+       "images",
+       "legend",
+       "fields"
+      ],
+      "minzoom": 12.0,
+      "source": "data/layers/ad6af53be96e021f.json",
+      "count": 5683
+     }
+    ],
+    "missing": false
+   }
+  }
+ }
+}

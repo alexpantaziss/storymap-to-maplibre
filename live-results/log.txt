@@ -1,0 +1,27 @@
+Converting “Hopkins Heat Vulnerability Map” (8279b5ccc3e24b8199581d8cd0eaac85) -> hopkins-heat-vulnerability-map
+  web map fc9301b8b40f47d9a0a8deee1277fee1
+  layer Aerial Imagery (image): 1 features, 2120 KB
+  layer Land Surface Temperature (image): 1 features, 755 KB
+  layer Hopkins: 1 features, 0 KB
+  layer Project Area Corridor: 3 features, 4 KB
+  layer Project Area Corridor: 2 features, 0 KB
+  layer Project Area Corridor: 2 features, 0 KB
+  layer Heat Abating Land Cover: 73223 features, 26367 KB
+  layer Heat Generating Land Cover: 73223 features, 26367 KB
+  ! Heat Abating Land Cover: 27 MB of data: the map will load slowly. Try --max-offset 0.0001 to simplify the shapes more.
+  layer Roads: 241 features, 40 KB
+  layer Residential Parcels: 404 features, 1824 KB
+  layer Commercial/Industrial Parcels: 404 features, 1824 KB
+  layer Project Area: 1 features, 0 KB
+  layer Project Area Alone: 1 features, 0 KB
+  layer Renter-Occupied Households (%): 4706 features, 10276 KB
+  layer Households with Disability (%): 4706 features, 10500 KB
+  layer Single Person Household 65+ in Age (%): 4706 features, 10500 KB
+  layer Households Living in Poverty (%): 4706 features, 10500 KB
+  layer Non-White Households (%): 4706 features, 10500 KB
+  layer Heat Vulnerable Populations: 4706 features, 10260 KB
+  layer Southwest LRT Construction Area: 9 features, 2 KB
+  layer Mask: 851 features, 1182 KB
+  layer Municipal Boundary: 852 features, 1183 KB
+  layer TreeTrust: 5683 features, 729 KB
+Done: hopkins-heat-vulnerability-map.html (156 requests, 1 things to check)
