@@ -16,9 +16,13 @@ jobs:
       - run: pytest -q
       - name: Convert public stories (results are not published)
         run: |
-          for s in 8279b5ccc3e24b8199581d8cd0eaac85 6eeaead7a16c4ce48b5ad5a313f2edd3; do
+          for s in 8279b5ccc3e24b8199581d8cd0eaac85; do
             sm2ml convert "https://storymaps.arcgis.com/stories/$s" --site /tmp/site 2>&1 | tee -a /tmp/log.txt || true
           done
+      - name: Screenshots
+        run: |
+          pip install playwright && python -m playwright install --with-deps chromium
+          mkdir -p live-results && python tests/live_shots.py /tmp/site
       - name: Keep only the reports and a summary
         if: always()
         run: |

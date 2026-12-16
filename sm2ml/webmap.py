@@ -61,6 +61,25 @@ def basemap_from_webmap(base, override=None):
     return dict(BASEMAPS["light-gray"], name="light-gray")
 
 
+def _opaque_to_jpeg(blob):
+    """A PNG without transparent pixels (aerial photos, hillshades) is much smaller as a JPEG."""
+    if not blob.startswith(b"\x89PNG") or len(blob) < 400_000:
+        return blob
+    try:
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(blob))
+        if im.mode in ("RGBA", "LA", "P"):
+            a = im.convert("RGBA").getchannel("A")
+            if a.getextrema()[0] < 255:
+                return blob
+        buf = io.BytesIO()
+        im.convert("RGB").save(buf, "JPEG", quality=85, progressive=True)
+        return buf.getvalue() if buf.tell() < len(blob) else blob
+    except Exception:
+        return blob
+
+
 def safe(s):
     return re.sub(r"[^A-Za-z0-9_-]+", "_", s)[:60] or "layer"
 
@@ -190,6 +209,7 @@ class WebMapConverter:
         blob = self.c.download(url)
         if not blob.startswith(b"\x89PNG") and not blob[:3] == b"\xff\xd8\xff":
             raise ArcGISError("the service did not return an image")
+        blob = _opaque_to_jpeg(blob)
         name = hashlib.sha1(url.encode()).hexdigest()[:16] + (".png" if blob.startswith(b"\x89PNG") else ".jpg")
         os.makedirs(os.path.join(self.site, "data", "rasters"), exist_ok=True)
         with open(os.path.join(self.site, "data", "rasters", name), "wb") as f:
