@@ -1,0 +1,39 @@
+# Publishes site/ with GitHub Pages. Runs after a conversion and whenever site/ changes (for example after
+# saving in the browser editor). Enable it once: Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # the latest commit, including a conversion made a moment ago
+      - name: Check that there is a site
+        run: |
+          test -f site/index.html || { echo "::error::No site yet. Run the Convert stories workflow first."; exit 1; }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

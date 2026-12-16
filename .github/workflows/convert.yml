@@ -1,0 +1,64 @@
+# Converts ArcGIS StoryMaps stories into the static site in site/ and publishes it with GitHub Pages.
+# Run it from the Actions tab ("Convert stories" > "Run workflow"), or add links to stories.txt.
+name: Convert stories
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story link or item id (empty: every story in stories.txt that is not converted yet)"
+        required: false
+      force:
+        description: "Convert again even if the story is already in the site (overwrites edits made in the editor)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [stories.txt]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: convert
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: Convert
+        env:
+          ARCGIS_TOKEN: ${{ secrets.ARCGIS_TOKEN }}
+          ARCGIS_USERNAME: ${{ secrets.ARCGIS_USERNAME }}
+          ARCGIS_PASSWORD: ${{ secrets.ARCGIS_PASSWORD }}
+          STORY: ${{ inputs.story }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: |
+          if [ -n "$STORY" ]; then
+            grep -qxF "$STORY" stories.txt || echo "$STORY" >> stories.txt
+            sm2ml convert "$STORY" --site site $FORCE
+          else
+            sm2ml build --config stories.txt --site site $FORCE
+          fi
+      - name: Save the site in the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site stories.txt
+          if git diff --cached --quiet; then echo "Nothing new"; else git commit -m "Convert stories" && git push; fi
+      - name: Conversion reports
+        if: always()
+        run: |
+          [ -d site/reports ] && cat site/reports/*.md >> "$GITHUB_STEP_SUMMARY" || true
+
+  publish:
+    needs: convert
+    uses: ./.github/workflows/publish.yml
