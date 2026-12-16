@@ -9,7 +9,7 @@ description = "Convert ArcGIS StoryMaps stories into static MapLibre GL sites yo
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Alexandros Pantazis" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["requests>=2.28", "Pillow>=9"]
 keywords = ["arcgis", "storymaps", "maplibre", "gis", "static-site", "github-pages"]
 classifiers = [
