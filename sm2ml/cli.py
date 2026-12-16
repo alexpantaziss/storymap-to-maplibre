@@ -12,7 +12,7 @@ from .webmap import BASEMAPS
 def _converter(a):
     return StoryConverter(a.site, token=os.environ.get("ARCGIS_TOKEN") or a.token,
                           username=os.environ.get("ARCGIS_USERNAME"), password=os.environ.get("ARCGIS_PASSWORD"),
-                          all_fields=a.all_fields, basemap=a.basemap, draft=a.draft, snapshot=not a.live_rasters)
+                          all_fields=a.all_fields, basemap=a.basemap, draft=a.draft, snapshot=not a.live_rasters, max_offset=a.max_offset)
 
 
 def cmd_convert(a):
@@ -70,6 +70,8 @@ def main(argv=None):
         sp.add_argument("--token", help="ArcGIS token for private stories (or set ARCGIS_TOKEN / ARCGIS_USERNAME + ARCGIS_PASSWORD)")
         sp.add_argument("--basemap", choices=sorted(BASEMAPS), help="use this basemap instead of the one in each web map")
         sp.add_argument("--all-fields", action="store_true", help="keep every attribute (default: only the fields used by symbols, labels and popups)")
+        sp.add_argument("--max-offset", type=float, default=0.00002,
+                        help="simplify lines and polygons by this many degrees (default 0.00002, about 2 m; 0 keeps every vertex)")
         sp.add_argument("--live-rasters", action="store_true", help="keep image and map services linked to their server instead of saving a copy")
         sp.add_argument("--draft", action="store_true", help="convert the latest draft instead of the published story")
         sp.add_argument("--force", action="store_true", help="convert again stories and web maps already in the site (overwrites edits)")

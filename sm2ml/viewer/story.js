@@ -516,6 +516,10 @@
         const w = el("div", "block standard story-button"); const a = el("a", "btn", d.text || "Link");
         a.href = d.link || "#"; a.target = "_blank"; a.rel = "noopener"; w.appendChild(a); parent.appendChild(w); return;
       }
+      case "action-button": {  // a button that changes a map or the media of a sidecar slide
+        const w = el("div", "block standard story-button"); const b = el("button", "btn action-btn", esc(strip(d.text || d.label || "▶")));
+        b.type = "button"; b.dataset.node = n.id; w.appendChild(b); parent.appendChild(w); return;
+      }
       case "credits": {
         const c = el("section", "credits");
         n.children.forEach(cid => {
@@ -574,21 +578,29 @@
     return h;
   }
 
+  function runAction(a) {
+    if (a.event === "WebMap_UpdateData" && nodeMaps[a.target]) nodeMaps[a.target].apply(a.data.mapData);
+    if (a.event === "ImmersiveSlide_ReplaceMedia" && slideRegistry[a.target]) {
+      const r = slideRegistry[a.target]; r.sc.replaced[a.target] = a.data.media; r.sc.activate(r.index, true);
+    }
+  }
   function bindActions() {
     const byId = {};
-    (S.actions || []).forEach(a => { byId[a.data.actionId] = a; });
+    (S.actions || []).forEach(a => { if (a.data && a.data.actionId) byId[a.data.actionId] = a; });
     document.querySelectorAll(".map-action").forEach(span => {
       const a = byId[span.dataset.action]; if (!a) return;
       const run = () => {
         document.querySelectorAll(`.map-action`).forEach(s => { if (s.closest(".panel") === span.closest(".panel")) s.classList.remove("on"); });
         span.classList.add("on");
-        if (a.event === "WebMap_UpdateData" && nodeMaps[a.target]) nodeMaps[a.target].apply(a.data.mapData);
-        if (a.event === "ImmersiveSlide_ReplaceMedia" && slideRegistry[a.target]) {
-          const r = slideRegistry[a.target]; r.sc.replaced[a.target] = a.data.media; r.sc.activate(r.index, true);
-        }
+        runAction(a);
       };
       span.addEventListener("click", run);
       span.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); } });
+    });
+    document.querySelectorAll(".action-btn").forEach(b => {
+      const acts = (S.actions || []).filter(a => a.origin === b.dataset.node);
+      if (!acts.length) { b.disabled = true; return; }
+      b.addEventListener("click", () => acts.forEach(runAction));
     });
   }
 

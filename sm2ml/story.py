@@ -139,9 +139,10 @@ def save_index(site, index):
 
 class StoryConverter:
     def __init__(self, site, token=None, username=None, password=None, log=print, all_fields=False, basemap=None,
-                 max_image=2400, draft=False, snapshot=True):
+                 max_image=2400, draft=False, snapshot=True, max_offset=0.00002):
         self.site, self.token, self.username, self.password, self.log = site, token, username, password, log
         self.all_fields, self.basemap, self.max_image, self.draft, self.snapshot = all_fields, basemap, max_image, draft, snapshot
+        self.max_offset = max_offset
 
     # ------------------------------------------------------------------ public
     def convert(self, url, slug=None, force=False, summary=None):
@@ -286,7 +287,8 @@ class StoryConverter:
     def _webmaps(self, story, rep, force):
         ids = sorted({(r.get("data") or {}).get("itemId") for r in story["resources"].values()
                       if r.get("type") == "webmap" and (r.get("data") or {}).get("itemId")})
-        wmc = WebMapConverter(self.c, self.site, rep, all_fields=self.all_fields, basemap=self.basemap, snapshot=self.snapshot)
+        wmc = WebMapConverter(self.c, self.site, rep, all_fields=self.all_fields, basemap=self.basemap, snapshot=self.snapshot,
+                              max_offset=self.max_offset)
         for wid in ids:
             path = os.path.join(self.site, "data", "maps", f"{wid}.json")
             if os.path.exists(path) and not force:
@@ -302,10 +304,13 @@ class StoryConverter:
     def _unsupported(self, story, rep):
         known = {"story", "storycover", "navigation", "text", "image", "video", "audio", "embed", "webmap", "swipe", "immersive",
                  "immersive-slide", "immersive-narrative-panel", "gallery", "timeline", "timeline-event", "separator", "credits",
-                 "attribution", "table", "chart", "button", "code", "briefing-slide"}
+                 "attribution", "table", "chart", "button", "action-button", "code", "briefing-slide"}
         for n in story["nodes"].values():
             t = n.get("type")
-            if t not in known:
+            if t in ("tour", "tour-map"):
+                if t == "tour":
+                    rep.warn("guided map tours are not supported yet and are skipped")
+            elif t not in known:
                 rep.warn(f"block type “{t}” is not supported yet and is skipped")
             if t == "embed" and (n.get("data") or {}).get("url", "").find("arcgis.com") >= 0:
                 rep.warn(f"embedded ArcGIS app {n['data']['url']} still points to the original organisation")

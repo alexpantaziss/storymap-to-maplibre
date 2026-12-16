@@ -16,7 +16,7 @@ jobs:
       - run: pytest -q
       - name: Convert public stories (results are not published)
         run: |
-          for s in 59b4f91a76cd4e208304d20aacab05c7 8279b5ccc3e24b8199581d8cd0eaac85 6eeaead7a16c4ce48b5ad5a313f2edd3; do
+          for s in 8279b5ccc3e24b8199581d8cd0eaac85 6eeaead7a16c4ce48b5ad5a313f2edd3; do
             sm2ml convert "https://storymaps.arcgis.com/stories/$s" --site /tmp/site 2>&1 | tee -a /tmp/log.txt || true
           done
       - name: Keep only the reports and a summary
@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir -p live-results
           cp /tmp/log.txt live-results/ || true
+          du -a /tmp/site | sort -n -r | head -40 > live-results/sizes.txt || true
           cp /tmp/site/reports/*.md live-results/ 2>/dev/null || true
           python - <<'PY'
           import json, os, glob
@@ -32,7 +33,7 @@ jobs:
               if f.endswith("index.json"): continue
               m = json.load(open(f))
               out[m["id"]] = {"title": m["title"], "basemap": m["basemap"].get("name"),
-                              "layers": {k: {"title": v["title"], "parts": [{x: (p[x] if x in ("geometry","count","minzoom","maxzoom") else list(p[x].keys()) if isinstance(p[x], dict) else None) for x in p} for p in v["parts"]], "missing": v.get("missing", False)} for k, v in m["layers"].items()}}
+                              "layers": {k: {"title": v["title"], "parts": [{x: (p[x] if x in ("geometry","count","minzoom","maxzoom","source") else list(p[x].keys()) if isinstance(p[x], dict) else None) for x in p} for p in v["parts"]], "missing": v.get("missing", False)} for k, v in m["layers"].items()}}
           json.dump(out, open("live-results/maps.json", "w"), indent=1)
           kinds = {}
           for f in glob.glob("/tmp/site/data/stories/*.json"):

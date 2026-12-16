@@ -66,8 +66,9 @@ def safe(s):
 
 
 class WebMapConverter:
-    def __init__(self, client, site, report, all_fields=False, basemap=None, precision=6, max_features=200000, snapshot=True):
-        self.c, self.site, self.r, self.snapshot = client, site, report, snapshot
+    def __init__(self, client, site, report, all_fields=False, basemap=None, precision=5, max_features=200000, snapshot=True,
+                 max_offset=0.00002):
+        self.c, self.site, self.r, self.snapshot, self.max_offset = client, site, report, snapshot, max_offset
         self.all_fields, self.basemap, self.precision, self.max_features = all_fields, basemap, precision, max_features
 
     def convert(self, item_id):
@@ -129,7 +130,7 @@ class WebMapConverter:
                 rr = lyr.get("layerDefinition", {}).get("renderingRule") or lyr.get("renderingRule")
                 q = "&renderingRule=" + json.dumps(rr, separators=(",", ":")) if rr else ""
                 self._raster(entry, [lyr["url"].rstrip("/") + "/exportImage?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857"
-                                     "&size=512,512&format=png&f=image" + q], opacity, lyr, warn, size=512)
+                                     "&size=512,512&format=jpgpng&f=image" + q], opacity, lyr, warn, size=512)
             elif t == "WebTiledLayer":
                 tpl = lyr.get("templateUrl", "").replace("{level}", "{z}").replace("{col}", "{x}").replace("{row}", "{y}")
                 subs = lyr.get("subDomains") or []
@@ -254,6 +255,10 @@ class WebMapConverter:
                 p["part"]["source"] = src["path"]
                 p["part"]["count"] = src["count"]
                 self.r.layer(p["entry"]["title"], src["count"], src["size"])
+            if src["size"] > 25_000_000:
+                ps[0]["warn"](f"{src['size'] // 1_000_000} MB of data: the map will load slowly"
+                              + (" and the file is too big for GitHub (100 MB)" if src["size"] > 100_000_000 else "")
+                              + ". Try --max-offset 0.0001 to simplify the shapes more.")
 
     def _query(self, url, where, fields, info, warn):
         oid = info.get("objectIdField") or next((f["name"] for f in info.get("fields") or [] if f.get("type") == "esriFieldTypeOID"), None)
@@ -267,7 +272,7 @@ class WebMapConverter:
             off, page = 0, info.get("maxRecordCount") or 1000
             while True:
                 j = self.c.request(url + "/query", {"where": where, "outFields": out_fields, "outSR": 4326, "resultOffset": off,
-                                                    "resultRecordCount": page, "returnGeometry": "true"}, post=True)
+                                                    "resultRecordCount": page, "returnGeometry": "true", **self._generalize(info)}, post=True)
                 feats += j.get("features") or []
                 if not j.get("exceededTransferLimit") or not j.get("features"):
                     break
@@ -280,10 +285,17 @@ class WebMapConverter:
             batch = min(info.get("maxRecordCount") or 1000, 1000)
             for i in range(0, len(ids), batch):
                 j = self.c.request(url + "/query", {"objectIds": ",".join(map(str, ids[i:i + batch])), "outFields": out_fields,
-                                                    "outSR": 4326, "returnGeometry": "true", "geometryPrecision": self.precision}, post=True)
+                                                    "outSR": 4326, "returnGeometry": "true", "geometryPrecision": self.precision,
+                                                    **self._generalize(info)}, post=True)
                 feats += j.get("features") or []
         keep = None if fields is None else set(fields)
         return esri_features_to_geojson(feats, 4326, self.precision, keep)
+
+    def _generalize(self, info):
+        """Simplify lines and polygons on the server (about 2 m by default): invisible on a web map, much smaller files."""
+        if not self.max_offset or info.get("geometryType") in ("esriGeometryPoint", "esriGeometryMultipoint"):
+            return {}
+        return {"maxAllowableOffset": self.max_offset}
 
     def _feature_collection(self, sub, lid, entry, opacity, lyr, warn):
         ld = sub.get("layerDefinition") or {}
@@ -297,6 +309,8 @@ class WebMapConverter:
         style = layer_style(drawing.get("renderer"), geom, opacity * (sub.get("opacity", 1) or 1), drawing.get("labelingInfo") if lyr.get("showLabels") else None, warn)
         fields = self._keep_fields(style, popup, ld.get("fields"))
         feats = esri_features_to_geojson(fs.get("features") or [], wkid, self.precision, None if fields is None else set(fields))
+        if not feats:  # sketch layers keep empty point/line/polygon sub-layers
+            return
         self._write_part(lid, entry, feats, geom, style, popup, ld, ld)
 
     def _file_layer(self, lyr, lid, entry, opacity, warn):

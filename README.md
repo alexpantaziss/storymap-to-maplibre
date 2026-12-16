@@ -50,7 +50,7 @@ Copy the `site` folder to any static host (GitHub Pages, Netlify, a university w
 | `sm2ml update-viewer` | updates the viewer and editor files of an existing site |
 | `sm2ml serve` | previews the site locally |
 
-Useful options: `--token` (or the `ARCGIS_TOKEN` variable) for private stories, `--basemap light-gray|dark-gray|imagery|hybrid|streets|topographic|oceans|terrain|osm|none` to choose another basemap, `--all-fields` to keep every attribute, `--live-rasters` to keep image services linked instead of saving a copy, `--draft` to convert the latest draft, `--force` to convert again.
+Useful options: `--token` (or the `ARCGIS_TOKEN` variable) for private stories, `--basemap light-gray|dark-gray|imagery|hybrid|streets|topographic|oceans|terrain|osm|none` to choose another basemap, `--all-fields` to keep every attribute, `--max-offset` to simplify shapes more (default 0.00002 degrees, about 2 m) when a layer is very large, `--live-rasters` to keep image services linked instead of saving a copy, `--draft` to convert the latest draft, `--force` to convert again.
 
 ## What is converted
 
