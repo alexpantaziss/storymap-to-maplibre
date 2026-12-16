@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-t="Edit stories">Edit stories</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="assets/editor.css">
+</head>
+<body>
+<header class="ed-bar">
+  <a class="ed-home" href="index.html" data-t="← Stories">← Stories</a>
+  <select id="storySel" data-t-title="Story"></select>
+  <button id="newBtn" class="ghost" data-t="+ New story">+ New story</button>
+  <span class="grow"></span>
+  <span id="status" class="status"></span>
+  <button id="previewBtn" class="ghost" data-t="↻ Preview" data-t-title="Refresh preview">↻ Preview</button>
+  <button id="dlBtn" class="ghost" data-t="Download JSON" data-t-title="Download the story file">Download JSON</button>
+  <button id="saveBtn" class="primary" data-t="Save to GitHub">Save to GitHub</button>
+  <button id="ghBtn" class="ghost" data-t-title="GitHub settings">⚙</button>
+</header>
+<div class="ed-main">
+  <section id="editor" class="ed-panel"></section>
+  <section class="ed-preview"><iframe id="preview" data-t-title="Preview"></iframe></section>
+</div>
+
+<dialog id="ghDlg">
+  <form method="dialog">
+    <h2 data-t="Connect to GitHub">Connect to GitHub</h2>
+    <p class="hint" data-t="Saving writes straight to the repository and the change is online in 1-2 minutes. You need a fine-grained personal access token with Contents: Read and write for this repository only. The token stays in this browser.">Saving writes straight to the repository and the change is online in 1-2 minutes. You need a fine-grained personal access token with Contents: Read and write for this repository only. The token stays in this browser.</p>
+    <label><span data-t="Account">Account</span> <input name="owner" required></label>
+    <label><span data-t="Repository">Repository</span> <input name="repo" required></label>
+    <label><span data-t="Branch">Branch</span> <input name="branch" required></label>
+    <label><span data-t="Site folder in the repository">Site folder in the repository</span> <input name="base" placeholder="site"></label>
+    <label><span data-t="Token">Token</span> <input name="token" type="password" autocomplete="off"></label>
+    <p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" data-t="Create a token on GitHub ↗">Create a token on GitHub ↗</a></p>
+    <menu><button value="cancel" class="ghost" formnovalidate data-t="Cancel">Cancel</button><button value="ok" class="primary" data-t="Save settings">Save settings</button></menu>
+  </form>
+</dialog>
+
+<dialog id="newDlg">
+  <form method="dialog">
+    <h2 data-t="New story">New story</h2>
+    <label><span data-t="Title">Title</span> <input name="title" required></label>
+    <label><span data-t="Address (slug)">Address (slug)</span> <input name="slug" pattern="[a-z0-9-]+" required placeholder="heat-islands-thessaloniki"></label>
+    <label><span data-t="Language">Language</span> <select name="lang"><option value="en">English</option><option value="el">Ελληνικά</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option></select></label>
+    <label><span data-t="Short description (for the card)">Short description (for the card)</span> <input name="summary"></label>
+    <menu><button value="cancel" class="ghost" formnovalidate data-t="Cancel">Cancel</button><button value="ok" class="primary" data-t="Create">Create</button></menu>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="assets/i18n.js"></script>
+<script>
+  (function () {
+    const I = window.smI18n; document.documentElement.lang = I.uiLang;
+    document.querySelectorAll("[data-t]").forEach(e => { e.textContent = I.t(e.dataset.t, I.uiLang); });
+    document.querySelectorAll("[data-t-title]").forEach(e => { e.title = I.t(e.dataset.tTitle, I.uiLang); });
+  })();
+</script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

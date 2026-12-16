@@ -1,0 +1,4 @@
+# One ArcGIS StoryMaps story per line: a story link, an arcg.is short link or an item id.
+# Lines starting with # are ignored. Saving this file on GitHub converts the new stories.
+#
+# https://storymaps.arcgis.com/stories/0123456789abcdef0123456789abcdef

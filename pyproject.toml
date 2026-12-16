@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "storymap-to-maplibre"
+version = "0.1.0"
+description = "Convert ArcGIS StoryMaps stories into static MapLibre GL sites you can host anywhere (GitHub Pages included)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alexandros Pantazis" }]
+requires-python = ">=3.9"
+dependencies = ["requests>=2.28", "Pillow>=9"]
+keywords = ["arcgis", "storymaps", "maplibre", "gis", "static-site", "github-pages"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+
+[project.urls]
+Homepage = "https://github.com/alexpantaziss/storymap-to-maplibre"
+
+[project.scripts]
+sm2ml = "sm2ml.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["sm2ml"]
+
+[tool.setuptools.package-data]
+sm2ml = ["viewer/*"]

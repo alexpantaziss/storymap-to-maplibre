@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stories</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/700.css">
+<link rel="stylesheet" href="assets/story.css">
+</head>
+<body>
+<div class="home-wrap">
+  <h1 id="title"></h1>
+  <p class="intro" id="intro"></p>
+  <div class="cards" id="cards"></div>
+  <p class="home-foot" id="foot"></p>
+</div>
+<script src="assets/i18n.js"></script>
+<script>
+(async function () {
+  const I = window.smI18n; const t = k => I.t(k, I.uiLang);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const get = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [index, site] = await Promise.all([get("data/index.json"), get("data/site.json")]);
+  const s = site || {};
+  document.title = s.title || t("Stories");
+  document.getElementById("title").textContent = s.title || t("Stories");
+  document.getElementById("intro").innerHTML = s.intro || "";
+  const box = document.getElementById("cards");
+  (index || []).filter(c => !c.hidden).forEach(c => {
+    const a = document.createElement("a"); a.className = "card"; a.href = c.page || (c.slug + ".html"); a.lang = c.lang || "";
+    a.innerHTML = `<div class="ph" style="${c.image ? `background-image:url('${esc(c.image)}')` : ""}"></div><div class="tx"><h2>${esc(c.title)}</h2><p>${esc(c.summary || "")}</p><div class="meta">${esc(c.byline || "")}</div></div>`;
+    box.appendChild(a);
+  });
+  if (!box.children.length) box.innerHTML = `<p>${esc(t("No stories yet."))}</p>`;
+  document.getElementById("foot").innerHTML = s.homeFooter || `<a href="editor.html">${esc(t("Edit stories"))}</a> · <a href="https://github.com/alexpantaziss/storymap-to-maplibre" target="_blank" rel="noopener">storymap-to-maplibre</a>`;
+})();
+</script>
+</body>
+</html>
